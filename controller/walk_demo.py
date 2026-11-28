@@ -49,7 +49,7 @@ with mujoco.viewer.launch_passive(m, d) as viewer:
                 print(f"*** FELL at t={d.time:.1f}s - restarting ***")
                 restart(); wall0 = time.time(); break
         viewer.cam.distance = 1.0
-        viewer.cam.azimuth = 90      # side view; try 180 if it shows the wrong side
+        viewer.cam.azimuth = 140      # side view; try 180 if it shows the wrong side
         viewer.cam.elevation = -5
         viewer.sync()
         time.sleep(0.004)
