@@ -93,7 +93,7 @@ def view():
                     print(f"FELL at t={d.time:.1f}s")
                     return
             viewer.cam.distance = 1.6
-            viewer.cam.azimuth = 90
+            viewer.cam.azimuth = 140
             viewer.cam.elevation = -35
             viewer.sync()
             time.sleep(0.004)

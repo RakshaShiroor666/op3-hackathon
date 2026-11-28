@@ -101,8 +101,8 @@ import mujoco
 from op3_ctrl import Controller, LEG_L, LEG_R
 
 # keep the line that sweep_walk.py gave you for L2 here:
-WALK_DEFAULTS = dict(T=1.0, k_v=1.06, lift_h=0.016, x_off=-0.006, sway=0.144,
-                     sway_lead=0.049, fb=0.53, xdir=1.0, t_gate=1.5)
+WALK_DEFAULTS = dict(T=0.890, k_v=0.802, lift_h=0.016, x_off=-0.004, sway=0.118,
+                     sway_lead=0.043, fb=0.629, xdir=1.000, t_gate=1.500)
 TURN_DEFAULTS = dict(turn_k=0.816, turn_sign=1.0)   # sweep_l3.py turn fills this
 FAST_DEFAULTS = dict(T=0.400, k_v=2.778, lift_h=0.040, x_off=-0.012, sway=0.052, sway_lead=-0.031, fb=0.998, xdir=1.000)                            # sweep_l3.py c fills this
 SWITCH_V = 0.175

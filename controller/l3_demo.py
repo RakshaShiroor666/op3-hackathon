@@ -85,6 +85,7 @@ tests = make_tests()
 idx, summary = 0, []
 ctrl = fresh()
 print("=== " + tests[0].label)
+last_push_t = -10.0
 next_print = 0.0
 
 with mujoco.viewer.launch_passive(m, d) as viewer:
@@ -98,7 +99,8 @@ with mujoco.viewer.launch_passive(m, d) as viewer:
             d.xfrc_applied[torso][1] = fy
             d.ctrl[:] = ctrl.step(d, vx, wz)
             mujoco.mj_step(m, d)
-            if fy != 0.0:
+            if fy != 0.0 and d.time - last_push_t > 1.0:
+                last_push_t = d.time
                 print(f"t={d.time:5.1f}s  SIDE PUSH")
             g = d.xmat[torso].reshape(3, 3).T @ np.array([0.0, 0.0, -1.0])
             fell = d.xpos[torso][2] < 0.196 or g[2] > -0.7
@@ -115,11 +117,12 @@ with mujoco.viewer.launch_passive(m, d) as viewer:
                 idx += 1
                 if idx < len(tests):
                     ctrl = fresh()
+                    last_push_t = -10.0
                     wall0 = time.time()
                     print("=== " + tests[idx].label)
                 break
         viewer.cam.distance = 1.6
-        viewer.cam.azimuth = 90
+        viewer.cam.azimuth = 140
         viewer.cam.elevation = -35
         viewer.sync()
         time.sleep(0.004)
