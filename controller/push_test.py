@@ -10,7 +10,7 @@ d = mujoco.MjData(m)
 torso = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "body_link")
 mass = float(np.sum(m.body_mass))
 
-DV = 0.4          # push strength in m/s (try 0.5 or 0.6 to find the limit)
+DV = 11.4          # push strength in m/s (try 0.5 or 0.6 to find the limit)
 PUSH_DUR = 0.1    # seconds
 FIRST = 4.0       # first push time
 PERIOD = 4.0      # time between pushes
