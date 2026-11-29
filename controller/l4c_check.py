@@ -16,7 +16,7 @@ def trial(sgn, t_push):
     c = Unified(m)
     peak_v = 0.0
     while d.time < t_push + 8.0:
-        f = sgn * mass * DV / 0.6 if t_push <= d.time < t_push + 0.1 else 0.0
+        f = sgn * mass * DV / 0.1 if t_push <= d.time < t_push + 0.1 else 0.0
         d.xfrc_applied[torso][0] = f
         d.ctrl[:] = c.step(d, 0.0, 0.0, 0)
         mujoco.mj_step(m, d)
